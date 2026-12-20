@@ -214,11 +214,10 @@ function createVideoGallery() {
     });
   }
   
-  // Function to change player info
-  function changePlayerInfo() {
-    const playerBanner = document.querySelector('[data-player-banner]');
-    const playerTitle = document.querySelector('[data-title]');
-    const currentPodcast = podcastData[currentMusic];
+// Create the player like control independently of episode selection, so its count
+// is visible as soon as the podcast page loads.
+function ensurePlayerLikeButton() {
+  const playerTitle = document.querySelector('[data-title]');
     let playerLikeButton = playerTitle.parentElement.querySelector(".player-like-button");
 
     // Create the like button once, then reuse it as the selected episode changes.
@@ -253,6 +252,15 @@ function createVideoGallery() {
         }
       });
     }
+  return playerLikeButton;
+}
+
+  // Function to change player info
+  function changePlayerInfo() {
+    const playerBanner = document.querySelector('[data-player-banner]');
+    const playerTitle = document.querySelector('[data-title]');
+    const currentPodcast = podcastData[currentMusic];
+    const playerLikeButton = ensurePlayerLikeButton();
 
     const likeCount = playerLikeButton.querySelector("[data-like-count]");
     likeCount.dataset.likeCount = encodeURIComponent(currentPodcast.podcastPath);
@@ -370,6 +378,12 @@ document.addEventListener('DOMContentLoaded', () => {
     playerTitle.textContent = currentPodcast.title;
     playerAlbum.textContent = currentPodcast.guest;
     playerArtist.textContent = currentPodcast.summary;
+
+    // Set up the player like control and fetch counts on the initial page load.
+    const initialLikeButton = ensurePlayerLikeButton();
+    initialLikeButton.querySelector("[data-like-count]").dataset.likeCount = encodeURIComponent(currentPodcast.podcastPath);
+    updatePodcastLikeButton(initialLikeButton, currentPodcast.podcastPath);
+    loadPodcastLikeCounts();
 
     // Update playlist item to show first item as selected
     updatePlaylistItem();
