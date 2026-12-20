@@ -135,6 +135,68 @@ a:hover{color:#ff7892;text-shadow:0 0 10px rgba(255,23,77,.3)}
   background:#090709;
 }
 
+
+/* Simplified site-matching Owner Admin theme: retain the black and crimson palette with restrained inset surfaces. */
+body{background:#080709;color:#f5f2f3}
+.top,.status,.stat,.panel{
+  background:#10090d;
+  border:1px solid #29131c;
+  border-radius:9px;
+  box-shadow:inset 0 2px 7px rgba(0,0,0,.72),inset 0 0 0 1px rgba(181,18,54,.08);
+  animation:none;
+  transition:none;
+}
+.top{padding:18px 20px}
+.stat,.panel{padding:18px}
+.stat:hover,.panel:hover{
+  transform:none;
+  background:#10090d;
+  box-shadow:inset 0 2px 7px rgba(0,0,0,.72),inset 0 0 0 1px rgba(181,18,54,.08);
+}
+.brand h1,.panel h2,.stat strong{text-shadow:none}
+.panel h2{font-size:18px}
+button,.actions button,.actions button.danger{
+  border:1px solid #351321;
+  border-radius:7px;
+  background:#260b14;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.65);
+  transition:background .15s ease;
+}
+button:hover:not(:disabled),.actions button:hover:not(:disabled),.actions button.danger:hover:not(:disabled){
+  transform:none;
+  filter:none;
+  background:#350e1c;
+  border-color:#4a1829;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.65);
+}
+button:active:not(:disabled){transform:none}
+.danger,.actions button.danger{background:#3b0c1c}
+.secondary{background:#190a10}
+.section-row,.item{border-top:1px solid #29131c;padding:11px 0}
+.section-row:first-of-type,.item:first-of-type{border-top:0}
+.field input,.field textarea{
+  background:#090709;
+  border:1px solid #29131c;
+  border-radius:7px;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.7);
+}
+.field input:focus,.field textarea:focus{
+  border-color:#6d1933;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.7);
+  outline:none;
+}
+.stat small,.section-row small,.item small,.panel p.hint,.field label,.foot{color:#aaa0a5}
+a{color:#ed3158;text-shadow:none}
+a:hover{color:#ff6684;text-shadow:none}
+#admin-custom-cursor{display:none!important}
+body,body *{cursor:auto!important}
+*{scrollbar-color:#68152f #090709}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#090709}
+*::-webkit-scrollbar-thumb{background:#68152f;border:0;border-radius:6px;box-shadow:none}
+*::-webkit-scrollbar-thumb:hover{background:#922040;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){.stat,.panel,.top{animation:none}}
+
 </style>
 </head>
 <body>
