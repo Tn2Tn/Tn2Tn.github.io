@@ -6,20 +6,26 @@
     if (!window.supabase?.createClient) return;
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const makeId = () => crypto.randomUUID
+      ? crypto.randomUUID()
+      : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+          const r = Math.random() * 16 | 0;
+          return (c === "x" ? r : (r & 3 | 8)).toString(16);
+        });
+    const visitorKey = "tn2tn_visitor_id";
     const sessionKey = "tn2tn_visitor_session";
-    let sessionId = localStorage.getItem(sessionKey);
+    let visitorId = localStorage.getItem(visitorKey);
+    // Preserve identity for browsers already tracked by the old session-based tracker.
+    if (!visitorId) visitorId = localStorage.getItem(sessionKey) || makeId();
+    localStorage.setItem(visitorKey, visitorId);
 
+    let sessionId = sessionStorage.getItem(sessionKey);
     if (!sessionId) {
-      sessionId = crypto.randomUUID
-        ? crypto.randomUUID()
-        : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
-            const r = Math.random() * 16 | 0;
-            return (c === "x" ? r : (r & 3 | 8)).toString(16);
-          });
-      localStorage.setItem(sessionKey, sessionId);
+      sessionId = makeId();
+      sessionStorage.setItem(sessionKey, sessionId);
     }
 
-    const heartbeat = () => {
+    const sendVisit = eventType => {
       fetch(`${SUPABASE_URL}/functions/v1/record-visitor`, {
         method: "POST",
         headers: {
@@ -27,19 +33,22 @@
           "apikey": SUPABASE_KEY
         },
         body: JSON.stringify({
+          visitor_id: visitorId,
           session_id: sessionId,
-          page_path: window.location.pathname
+          page_path: window.location.pathname,
+          event_type: eventType
         })
       }).then(async response => {
         if (!response.ok) {
           const detail = await response.text();
           throw new Error(detail || `HTTP ${response.status}`);
         }
-      }).catch(error => console.warn("Visitor heartbeat failed:", error));
+      }).catch(error => console.warn("Visitor tracking failed:", error));
     };
 
-    heartbeat();
-    window.setInterval(heartbeat, 60_000);
+    // Record the page load once, then refresh online status every minute.
+    sendVisit("page_view");
+    window.setInterval(() => sendVisit("heartbeat"), 60_000);
 
     async function applySiteSettings() {
       const [{ data: sections, error: sectionsError }, { data: siteRows, error: siteError }] =
