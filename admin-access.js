@@ -13,15 +13,15 @@
     const style = document.createElement("style");
     style.textContent = `
 #ownerLoginOverlay{display:none;position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.78);align-items:center;justify-content:center;padding:20px;font-family:Arial,sans-serif}
-      #ownerLoginBox{width:min(410px,100%);padding:30px;border:1px solid #653044;border-radius:12px;background:#171317;color:#f5edf0;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),inset 0 0 24px rgba(110,25,52,.12),0 12px 36px rgba(0,0,0,.42)}
+      #ownerLoginBox{width:min(410px,100%);padding:30px;border:0;border-radius:12px;background:#171317;color:#f5edf0;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),inset 0 0 24px rgba(110,25,52,.12)}
       #ownerLoginBox h2{margin:0 0 12px;color:#e5a0b1;font-size:23px;font-weight:600;letter-spacing:.01em}
       #ownerLoginBox p{color:#c9bdc2;line-height:1.55}
-      #ownerLoginBox button{margin:10px 5px 0;padding:11px 17px;border:1px solid #653044;border-radius:7px;cursor:pointer;font-size:14px;font-weight:600;transition:background .15s ease,border-color .15s ease}
-      #ownerLoginBox button:focus-visible{outline:2px solid #d9563b;outline-offset:3px}
-      #ownerGoogleSignIn{background:#5b1c32;color:#fff;border-color:#87334d}
-      #ownerGoogleSignIn:hover{background:#70243e;border-color:#a1435e}
-      #ownerLoginClose{background:#242025;color:#e8dce1;border-color:#484047}
-      #ownerLoginClose:hover{background:#302a31;border-color:#65545e}
+      #ownerLoginBox button{margin:10px 5px 0;padding:11px 17px;border:0;border-radius:7px;cursor:pointer;box-shadow:inset 0 2px 6px rgba(0,0,0,.55);font-size:14px;font-weight:600;transition:background .15s ease,border-color .15s ease}
+      #ownerLoginBox button:focus-visible{outline:none}
+      #ownerGoogleSignIn{background:#5b1c32;color:#fff;border-color:transparent}
+      #ownerGoogleSignIn:hover{background:#70243e;border-color:transparent}
+      #ownerLoginClose{background:#242025;color:#e8dce1;border-color:transparent}
+      #ownerLoginClose:hover{background:#302a31;border-color:transparent}
       #ownerLoginStatus{min-height:20px;font-size:13px;color:#e5a0b1}
     `;
     document.head.appendChild(style);
