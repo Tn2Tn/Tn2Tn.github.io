@@ -1256,7 +1256,9 @@ button {
 .player-like-button:disabled{opacity:.6;cursor:wait}
 .podcast-heart{color:#fff;font-size:15px}
 .podcast-like-count{font-variant-numeric:tabular-nums}
-.player-like-button.is-liked{background:rgba(0,177,136,.18);color:#fff}
+.player-like-button.is-liked{color:#fff}
+.player-like-button .podcast-heart{color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #fff}
+.player-like-button.is-liked .podcast-heart{-webkit-text-stroke:1px #ff6580}
 .player-like-button.is-liked .podcast-heart{color:#ff6580}
 @media (max-width:900px){
   .player-like-button{flex-basis:40px;width:40px;min-width:40px;height:40px}
