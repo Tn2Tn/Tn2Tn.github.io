@@ -62,7 +62,7 @@ body {
   background: #001b1547;
   left: 0;
   z-index: 10;
-  position: absolute;
+  position: fixed;
   top: 10vh;
   width: 420px;
   margin: 30px;
