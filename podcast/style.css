@@ -1284,12 +1284,13 @@ button {
 }
 
 /* Keep the header over the page rather than reserving a blank strip. */
-.top { height: 0; }
+.top { height: 100px; }
 .header {
   top: 20px;
-  background-color: rgba(49, 52, 60, .30);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
 }
 .fade { background: none; pointer-events: none; }
 
