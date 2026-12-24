@@ -1115,3 +1115,6 @@ a {
 
 .site-header { background: rgba(49,52,60,.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .site-header .quote-trigger, .site-header .home-link { background-color: rgba(49,52,60,.42); }
+
+/* Transparent header; tint individual controls only. */
+.site-header,.top-bar-wrap{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.site-header button,.site-header a{background-color:rgba(49,52,60,.42)}
