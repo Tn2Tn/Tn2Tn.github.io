@@ -311,14 +311,17 @@ border: 1px solid #0000;
         height: 55px;
         width: 80%;
         border-radius: 15px;
-        background-color: #31343cf2;
+        background-color: rgba(49, 52, 60, .42);
         display: flex;
         align-items: center;
         position: fixed;
         z-index: 1000;
         justify-content: space-between;
         animation: slideDownZoomIn 1s ease-out forwards;
-      }
+      
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
 
       .top {
         width: 100%;
