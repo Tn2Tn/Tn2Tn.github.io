@@ -118,7 +118,7 @@ function updatePodcastLikeButton(button, path) {
   const liked = localStorage.getItem(podcastLikeStorageKey(path)) === "1";
   button.classList.toggle("is-liked", liked);
   button.setAttribute("aria-pressed", String(liked));
-  button.title = liked ? "You have already liked this podcast" : "Like this podcast";
+  button.title = liked ? "Unlike this podcast" : "Like this podcast";
 }
 function updatePodcastLikeCount(podcastPath, count) {
   document.querySelectorAll("[data-like-count]").forEach(el => {
@@ -232,13 +232,15 @@ function ensurePlayerLikeButton() {
       playerLikeButton.addEventListener("click", async function(event) {
         event.preventDefault();
         const podcast = podcastData[currentMusic];
-        if (!window.supabase?.createClient || localStorage.getItem(podcastLikeStorageKey(podcast.podcastPath)) === "1") return;
+        if (!window.supabase?.createClient) return;
+        const liked = localStorage.getItem(podcastLikeStorageKey(podcast.podcastPath)) !== "1";
         playerLikeButton.disabled = true;
         try {
           const client = window.__tn2tnLikesClient || (window.__tn2tnLikesClient = window.supabase.createClient("https://lnjeyqwteautkvwrkgbe.supabase.co", "sb_publishable_T0lmc-JHGB-h9MXAVFEukQ_-oJ3NEpE"));
-          const result = await client.rpc("add_podcast_like", {p_podcast_path:podcast.podcastPath,p_podcast_title:podcast.title,p_voter_id:getPodcastVoterId()});
+          const result = await client.rpc("set_podcast_like", {p_podcast_path:podcast.podcastPath,p_podcast_title:podcast.title,p_voter_id:getPodcastVoterId(),p_liked:liked});
           if (result.error) throw result.error;
-          localStorage.setItem(podcastLikeStorageKey(podcast.podcastPath), "1");
+          if (liked) localStorage.setItem(podcastLikeStorageKey(podcast.podcastPath), "1");
+          else localStorage.removeItem(podcastLikeStorageKey(podcast.podcastPath));
           updatePodcastLikeCount(podcast.podcastPath, result.data);
           if (podcastData[currentMusic].podcastPath === podcast.podcastPath) {
             updatePodcastLikeButton(playerLikeButton, podcast.podcastPath);
