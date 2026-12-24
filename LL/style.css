@@ -134,7 +134,7 @@ a {
   border: 0;
   border-radius: 15px;
 
-  background: #31343cf2;
+  background: rgba(49, 52, 60, .42);
 
   box-shadow: 0 5px 20px rgba(0, 0, 0, .34);
 
@@ -144,6 +144,9 @@ a {
 
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .brand {
