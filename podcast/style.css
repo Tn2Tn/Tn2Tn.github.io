@@ -1302,3 +1302,5 @@ button {
 
 .player-title-row .player-like-button .podcast-heart {color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #fff;}
 .player-title-row .player-like-button.is-liked .podcast-heart {color:#ff6580;-webkit-text-fill-color:#ff6580;-webkit-text-stroke:1px #ff6580;}
+
+.header .pag { background-color: rgba(49,52,60,.42); }

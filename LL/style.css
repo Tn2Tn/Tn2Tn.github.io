@@ -1112,3 +1112,6 @@ a {
 .short-content:hover {
   box-shadow: 0 14px 38px rgba(0, 0, 0, .52), 0 0 18px rgba(0, 151, 217, .07);
 }
+
+.site-header { background: rgba(49,52,60,.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.site-header .quote-trigger, .site-header .home-link { background-color: rgba(49,52,60,.42); }
