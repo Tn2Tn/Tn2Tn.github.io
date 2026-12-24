@@ -1236,7 +1236,7 @@ button {
   border:0;
   border-radius:50%;
   color:#fff;
-  background:rgba(255,255,255,.05);
+  background:rgb(45 45 45);
   font-size:12px;
   line-height:1;
   transition:all .15s cubic-bezier(.4,0,.2,1);
