@@ -1287,8 +1287,12 @@ button {
 .top { height: 0; }
 .header {
   top: 20px;
-  background-color: rgba(49, 52, 60, .12);
+  background-color: rgba(49, 52, 60, .30);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
 }
 .fade { background: none; pointer-events: none; }
+
+/* Allow the player controls to extend without a clipped bottom edge. */
+.playing { height: auto; min-height: 85vh; overflow: visible; }
+@media (max-width: 900px) { .playing { min-height: 85vh; } }
