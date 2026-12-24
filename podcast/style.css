@@ -1287,9 +1287,9 @@ button {
 .top { height: 100px; }
 .header {
   top: 20px;
-  background-color: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  background-color: rgba(49, 52, 60, .42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   box-shadow: none;
 }
 .fade { background: none; pointer-events: none; }
