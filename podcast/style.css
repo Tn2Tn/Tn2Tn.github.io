@@ -1282,3 +1282,13 @@ button {
   color: #ff6580;
   -webkit-text-fill-color: #ff6580;
 }
+
+/* Keep the header over the page rather than reserving a blank strip. */
+.top { height: 0; }
+.header {
+  top: 20px;
+  background-color: rgba(49, 52, 60, .12);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.fade { background: none; pointer-events: none; }
