@@ -1304,4 +1304,4 @@ button {
 .player-title-row .player-like-button.is-liked .podcast-heart {color:#ff6580;-webkit-text-fill-color:#ff6580;-webkit-text-stroke:1px #ff6580;}
 
 
-/* Transparent header; tint individual controls only. */
+.header{background:rgba(49,52,60,.42)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}

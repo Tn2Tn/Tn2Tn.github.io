@@ -1237,7 +1237,5 @@ button {
 }
 
 .header { background-color: rgba(49,52,60,.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.header .pag { background-color: rgba(49,52,60,.42); }
 
-/* Transparent header; tint individual controls only. */
-.header,.top-bar{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.header .pag,.top-bar .pag{background-color:rgba(49,52,60,.42)}
+.header{background:rgba(49,52,60,.42)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
