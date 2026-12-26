@@ -163,7 +163,7 @@ function createVideoGallery() {
     videoItem.innerHTML = `
       <img class="thumbnail" src="${thumbnail}" alt="${podcast.title}">
       <div class="video-overlay">
-        <h3 class="video-title">${podcast.title}</h3>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><h3 class="video-title">${podcast.title}</h3><span class="podcast-view-count" style="white-space:nowrap;font-size:0.8em" aria-label="Views"></span></div>
         <span class="video-org">${podcast.guest}</span>
         <span class="video-date">${podcast.date}</span>
         <div class="play-icon-container">
@@ -198,9 +198,22 @@ function createVideoGallery() {
         }
       });
       gallery.appendChild(videoItem);
+      videoItem.querySelector(".podcast-view-count").dataset.viewPath = podcast.podcastPath;
     });
+    loadPodcastViewCounts();
   }
   
+  async function loadPodcastViewCounts() {
+    if (!window.supabase?.createClient) return;
+    try {
+      const client = window.__tn2tnLikesClient || (window.__tn2tnLikesClient = window.supabase.createClient("https://lnjeyqwteautkvwrkgbe.supabase.co", "sb_publishable_T0lmc-JHGB-h9MXAVFEukQ_-oJ3NEpE"));
+      const {data,error} = await client.from("podcast_view_counts").select("podcast_path,views");
+      if (error) throw error;
+      const counts = new Map((data || []).map(row => [row.podcast_path, Number(row.views)]));
+      document.querySelectorAll(".podcast-view-count").forEach(el => { el.textContent = `${(counts.get(el.dataset.viewPath) || 0).toLocaleString()} views`; });
+    } catch (error) { console.error("Could not load podcast views:", error); }
+  }
+
   // Function to update playlist item
   function updatePlaylistItem() {
     const playlistItems = document.querySelectorAll('[data-playlist-item]');
