@@ -1116,3 +1116,5 @@ a {
 .site-header { background: rgba(49,52,60,.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 
 .site-header{background:rgba(49,52,60,.42)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+.top-fade { background: transparent !important; }
