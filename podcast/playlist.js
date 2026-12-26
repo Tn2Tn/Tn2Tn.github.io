@@ -251,7 +251,7 @@ function updatePlayerViewCount() {
 // is visible as soon as the podcast page loads.
 function ensurePlayerLikeButton() {
   const playerTitle = document.querySelector('[data-title]');
-    let playerLikeButton = playerTitle.parentElement.querySelector(".player-like-button");
+    let playerLikeButton = document.querySelector(".episode-actions .player-like-button");
 
     // Create the like button once, then reuse it as the selected episode changes.
     if (!playerLikeButton) {
