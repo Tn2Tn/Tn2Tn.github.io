@@ -62,13 +62,13 @@ body {
   background: #30080087;
   left: 0;
   z-index: 10;
-  position: absolute;
+  position: fixed;
   top: 10vh;
   width: 440px;
   margin: 30px;
   text-align: center;
-  height: auto;
-  overflow: visible;
+  height: 80vh;
+  overflow: auto;
   direction: rtl;
   animation: slideGoDown 1s ease-out forwards;
   transition: left 0.3s ease;
