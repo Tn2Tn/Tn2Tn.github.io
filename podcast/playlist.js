@@ -221,13 +221,13 @@ function updatePlayerViewCount() {
     if (!count) {
       count = document.createElement("span");
       count.dataset.playerViewCount = "";
-      count.style.cssText = "margin-left:auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:0.65em;font-weight:normal";
+      count.style.cssText = "display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:14px;font-weight:normal;line-height:1;color:#c5c5c5;-webkit-text-fill-color:#c5c5c5";
       count.innerHTML = '<i class="fa-regular fa-eye" aria-hidden="true"></i><span></span>';
       count.setAttribute("aria-label", "Episode views");
       title.parentElement.style.display = "flex";
       title.parentElement.style.alignItems = "center";
       title.parentElement.style.gap = "12px";
-      title.parentElement.appendChild(count);
+      title.parentElement.insertBefore(count, title);
     }
     const views = window.__podcastViewCounts?.get(podcastData[currentMusic]?.podcastPath);
     count.lastElementChild.textContent = views === undefined ? "" : views.toLocaleString();
