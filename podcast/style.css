@@ -1316,3 +1316,8 @@ button {
 @media (hover:hover) and (pointer:fine){.episode-artwork:hover .episode-actions,.episode-artwork:focus-within .episode-actions,.episode-artwork.actions-open .episode-actions{transform:translate(0,-50%);opacity:1;pointer-events:auto}}
 @media (hover:none), (pointer:coarse){.episode-artwork{display:flex;flex-direction:column}.episode-actions{position:static;transform:none;max-height:0;overflow:hidden;padding:0;opacity:0;border-radius:0 0 12px 12px;transition:max-height .22s ease,opacity .22s ease,padding .22s ease}.episode-artwork.actions-open .episode-actions{max-height:70px;padding:8px;opacity:1;pointer-events:auto}.episode-artwork .podcast-banner:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.episode-actions{transition:none}}
+
+/* Vertical artwork actions */
+.episode-actions{flex-direction:column;gap:10px;align-items:center}
+@media (hover:hover) and (pointer:fine){.episode-artwork.actions-open .episode-actions{transform:translate(-100%,-50%);opacity:0;pointer-events:none}.episode-artwork:hover .episode-actions,.episode-artwork:focus-within .episode-actions{transform:translate(0,-50%);opacity:1;pointer-events:auto}}
+@media (hover:none), (pointer:coarse){.episode-artwork.actions-open .episode-actions{max-height:120px}}

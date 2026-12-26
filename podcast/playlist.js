@@ -528,7 +528,7 @@ document.addEventListener('DOMContentLoaded', () => {
  if (!art) return;
  const banner = art.querySelector(".podcast-banner");
  const set = open => { art.classList.toggle("actions-open", open); banner.setAttribute("aria-expanded", String(open)); };
- const toggle = () => set(!art.classList.contains("actions-open"));
+ let hideTimer; const toggle = () => { set(true); clearTimeout(hideTimer); hideTimer = setTimeout(() => set(false), 2500); };
  banner.addEventListener("click", e => { if (!e.target.closest("button,a") && matchMedia("(hover: none), (pointer: coarse)").matches) toggle(); });
  banner.addEventListener("keydown", e => { if (e.target === banner && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(); } });
  document.addEventListener("click", e => { if (!art.contains(e.target)) set(false); });
