@@ -222,7 +222,7 @@ function updatePlayerViewCount() {
       count = document.createElement("span");
       count.dataset.playerViewCount = "";
       count.style.cssText = "display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:14px;font-weight:normal;line-height:1;color:#c5c5c5;-webkit-text-fill-color:#c5c5c5";
-      count.innerHTML = '<i class="fa-regular fa-eye" aria-hidden="true"></i><span></span>';
+      count.innerHTML = '<i class="fa-regular fa-eye" style="font-size:10px" aria-hidden="true"></i><span></span>';
       count.setAttribute("aria-label", "Episode views");
       title.parentElement.style.display = "flex";
       title.parentElement.style.alignItems = "center";
