@@ -1239,3 +1239,7 @@ button {
 .header { background-color: rgba(49,52,60,.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 
 .header{background:rgba(49,52,60,.42)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* Match the podcast header offset so the player cover stays visible. */
+.header { top: 20px; }
+.fade { background: transparent !important; pointer-events: none; }
