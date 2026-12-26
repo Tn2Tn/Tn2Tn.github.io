@@ -67,8 +67,8 @@ body {
   width: 440px;
   margin: 30px;
   text-align: center;
-  height: 80vh;
-  overflow: auto;
+  height: auto;
+  overflow: visible;
   direction: rtl;
   animation: slideGoDown 1s ease-out forwards;
   transition: left 0.3s ease;
