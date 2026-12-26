@@ -163,7 +163,7 @@ function createVideoGallery() {
     videoItem.innerHTML = `
       <img class="thumbnail" src="${thumbnail}" alt="${podcast.title}">
       <div class="video-overlay">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><h3 class="video-title">${podcast.title}</h3><span class="podcast-view-count" style="white-space:nowrap;font-size:0.8em" aria-label="Views"></span></div>
+        <h3 class="video-title">${podcast.title}</h3>
         <span class="video-org">${podcast.guest}</span>
         <span class="video-date">${podcast.date}</span>
         <div class="play-icon-container">
@@ -198,7 +198,6 @@ function createVideoGallery() {
         }
       });
       gallery.appendChild(videoItem);
-      videoItem.querySelector(".podcast-view-count").dataset.viewPath = podcast.podcastPath;
     });
     loadPodcastViewCounts();
   }
@@ -210,8 +209,29 @@ function createVideoGallery() {
       const {data,error} = await client.from("podcast_view_counts").select("podcast_path,views");
       if (error) throw error;
       const counts = new Map((data || []).map(row => [row.podcast_path, Number(row.views)]));
-      document.querySelectorAll(".podcast-view-count").forEach(el => { el.textContent = `${(counts.get(el.dataset.viewPath) || 0).toLocaleString()} views`; });
+      window.__podcastViewCounts = counts;
+      updatePlayerViewCount();
     } catch (error) { console.error("Could not load podcast views:", error); }
+  }
+
+function updatePlayerViewCount() {
+    const title = document.querySelector("[data-title]");
+    if (!title) return;
+    let count = document.querySelector("[data-player-view-count]");
+    if (!count) {
+      count = document.createElement("span");
+      count.dataset.playerViewCount = "";
+      count.style.cssText = "margin-left:auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:0.65em;font-weight:normal";
+      count.innerHTML = '<i class="fa-regular fa-eye" aria-hidden="true"></i><span></span>';
+      count.setAttribute("aria-label", "Episode views");
+      title.parentElement.style.display = "flex";
+      title.parentElement.style.alignItems = "center";
+      title.parentElement.style.gap = "12px";
+      title.parentElement.appendChild(count);
+    }
+    const views = window.__podcastViewCounts?.get(podcastData[currentMusic]?.podcastPath);
+    count.lastElementChild.textContent = views === undefined ? "" : views.toLocaleString();
+    count.style.display = views === undefined ? "none" : "inline-flex";
   }
 
   // Function to update playlist item
@@ -290,6 +310,7 @@ function ensurePlayerLikeButton() {
     playerBanner.src = currentPodcast.posterUrl;
     playerBanner.setAttribute('alt', `${currentPodcast.title} Album Poster`);
     playerTitle.textContent = currentPodcast.title;
+    updatePlayerViewCount();
     playerAlbum.textContent = currentPodcast.guest;
     playerArtist.textContent = currentPodcast.summary;
   
