@@ -227,7 +227,7 @@ function updatePlayerViewCount() {
       title.parentElement.style.display = "flex";
       title.parentElement.style.alignItems = "center";
       title.parentElement.style.gap = "12px";
-      title.parentElement.insertBefore(count, title);
+      document.querySelector(".episode-actions").appendChild(count);
     }
     const views = window.__podcastViewCounts?.get(podcastData[currentMusic]?.podcastPath);
     count.lastElementChild.textContent = views === undefined ? "" : views.toLocaleString();
@@ -260,7 +260,7 @@ function ensurePlayerLikeButton() {
       playerLikeButton.className = "btn-icon podcast-like-button player-like-button";
       playerLikeButton.setAttribute("aria-label", "Like this podcast");
       playerLikeButton.innerHTML = '<span class="podcast-heart" aria-hidden="true">♥</span><span class="podcast-like-count" data-like-count="">0</span>';
-      playerTitle.parentElement.appendChild(playerLikeButton);
+      document.querySelector(".episode-actions").appendChild(playerLikeButton);
 
       playerLikeButton.addEventListener("click", async function(event) {
         event.preventDefault();
@@ -521,3 +521,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial check on page load
     handleResize();
 });
+
+// Artwork actions: hover on desktop, tap on touch devices.
+(() => {
+ const art = document.querySelector(".episode-artwork");
+ if (!art) return;
+ const banner = art.querySelector(".podcast-banner");
+ const set = open => { art.classList.toggle("actions-open", open); banner.setAttribute("aria-expanded", String(open)); };
+ const toggle = () => set(!art.classList.contains("actions-open"));
+ banner.addEventListener("click", e => { if (!e.target.closest("button,a") && matchMedia("(hover: none), (pointer: coarse)").matches) toggle(); });
+ banner.addEventListener("keydown", e => { if (e.target === banner && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(); } });
+ document.addEventListener("click", e => { if (!art.contains(e.target)) set(false); });
+ document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+})();
